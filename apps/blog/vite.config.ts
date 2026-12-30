@@ -1,13 +1,15 @@
 import analog from '@analogjs/platform';
+import angular from '@analogjs/vite-plugin-angular';
 import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import tailwindcss from '@tailwindcss/postcss';
 import autoprefixer from 'autoprefixer';
+import { nitro } from 'nitro/vite';
 import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
   return {
-    root: __dirname,
+    root: import.meta.dirname,
     cacheDir: `../../node_modules/.vite`,
     build: {
       outDir: '../../dist/apps/blog/client',
@@ -25,14 +27,14 @@ export default defineConfig(() => {
       },
     },
     plugins: [
+      angular(),
       analog({
+        static: true,
         prerender: {
           routes: async () => ['/'],
         },
-        nitro: {
-          preset: 'static',
-        },
       }),
+      nitro(),
       nxViteTsPaths(),
     ],
   };

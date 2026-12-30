@@ -22,7 +22,7 @@ FROM nginx:1.28.0-alpine
 RUN apk add --no-cache curl
 
 # Copy built static files
-COPY --from=builder /app/dist/apps/blog/client /usr/share/nginx/html
+COPY --from=builder /app/dist/apps/blog/analog/public /usr/share/nginx/html
 
 # Copy custom nginx configuration
 COPY nginx.conf /etc/nginx/nginx.conf
